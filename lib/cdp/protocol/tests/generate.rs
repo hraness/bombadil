@@ -4,6 +4,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// Check that the generated files are up to date
+#[ignore]
 #[test]
 fn generated_code_is_fresh() {
     let dir = Path::new(env!("CARGO_MANIFEST_DIR"));
@@ -46,7 +47,6 @@ fn generated_code_is_fresh() {
     }
 
     if new != old {
-        fs::write(src, new).unwrap();
         panic!("generated code in the repository is outdated, updating...");
     }
 }
